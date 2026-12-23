@@ -1,0 +1,11 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.sumaapps.landmaptn",
+      "sha256_cert_fingerprints":
+        ["68:77:37:7F:B8:D1:04:84:7F:4F:94:75:3D:77:3B:75:4A:2A:4B:7A:80:00:FD:D6:B9:32:99:35:2C:14:68:C8"]
+    }
+  }
+]
