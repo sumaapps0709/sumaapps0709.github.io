@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TN Land Map — Shared Parcel Location</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(160deg, #eef3fb 0%, #f8fafc 100%);
+      color: #1f2937;
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 24px 20px;
+      box-shadow: 0 12px 32px rgba(26, 58, 110, 0.12);
+      border: 1px solid #e5e7eb;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #e8effa;
+      color: #1a3a6e;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      color: #1a3a6e;
+    }
+    .label {
+      margin: 0 0 10px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #374151;
+      font-weight: 600;
+    }
+    .coords {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #f3f4f6;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      color: #111827;
+      margin-bottom: 18px;
+      word-break: break-all;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      text-align: center;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .btn-primary {
+      background: #1a3a6e;
+      color: #ffffff;
+    }
+    .btn-secondary {
+      background: #e8f5e9;
+      color: #1b5e20;
+      border: 1px solid #c8e6c9;
+    }
+    .note {
+      margin: 12px 0 0;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #6b7280;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span class="badge">TN Land Map</span>
+    <h1>Shared Land Location</h1>
+    <p id="parcelLabel" class="label" style="display:none;"></p>
+    <div id="coordsBox" class="coords">Reading location...</div>
+
+    <a id="btnOpenApp" class="btn btn-primary" href="#">Open in TN Land Map</a>
+    <a id="btnOpenMaps" class="btn btn-secondary" href="#">Open in Google Maps</a>
+
+    <p class="note">
+      Choose <strong>TN Land Map</strong> to inspect survey boundaries and e-Services, or
+      <strong>Google Maps</strong> for navigation.
+    </p>
+  </main>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var rawQ = (params.get("q") || "").trim();
+      var label = (params.get("label") || "").trim();
+      var match = rawQ.match(/(-?\d{1,2}(?:\.\d+)?)\s*,\s*(-?\d{1,3}(?:\.\d+)?)/);
+
+      var labelEl = document.getElementById("parcelLabel");
+      if (label) {
+        labelEl.textContent = label;
+        labelEl.style.display = "block";
+      }
+
+      var coordsEl = document.getElementById("coordsBox");
+      var btnApp = document.getElementById("btnOpenApp");
+      var btnMaps = document.getElementById("btnOpenMaps");
+
+      if (!match) {
+        coordsEl.textContent = "Invalid or missing coordinates.";
+        btnApp.style.display = "none";
+        btnMaps.style.display = "none";
+        return;
+      }
+
+      var coords = match[1] + "," + match[2];
+      coordsEl.textContent = "Coordinates: " + match[1] + ", " + match[2];
+
+      var mapsUrl = "https://maps.google.com/?q=" + encodeURIComponent(coords);
+      btnMaps.href = mapsUrl;
+
+      var playStoreFallback = "https://play.google.com/store/apps/details?id=com.sumaapps.landmaptn";
+      var currentPath = window.location.host + window.location.pathname + window.location.search;
+      var isAndroid = /Android/i.test(navigator.userAgent);
+
+      if (isAndroid) {
+        btnApp.href = "intent://" + currentPath +
+          "#Intent;scheme=https;package=com.sumaapps.landmaptn;" +
+          "S.browser_fallback_url=" + encodeURIComponent(playStoreFallback) + ";end";
+      } else {
+        btnApp.href = playStoreFallback;
+      }
+    })();
+  </script>
+</body>
+</html>
