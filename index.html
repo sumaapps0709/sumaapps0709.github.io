@@ -3,51 +3,82 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TN Land Map</title>
+  <title>Suma Apps — Android Utility Apps</title>
+  <meta name="description" content="Official page for Android apps by Suma Apps, including TN Land Map." />
   <style>
     * { box-sizing: border-box; }
     body {
       margin: 0;
       min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      background: #f2f4f7;
-      color: #1f2937;
+      background: #f5f7fa;
+      color: #212121;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
-    .card {
+    .top-banner {
       width: 100%;
-      max-width: 420px;
+      background: linear-gradient(135deg, #102547 0%, #1a3a6e 50%, #244c8f 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 40px 20px 36px;
+      margin-bottom: 32px;
+      box-shadow: 0 4px 16px rgba(16, 37, 71, 0.16);
+    }
+    .top-banner h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .top-banner p {
+      margin: 0;
+      font-size: 15px;
+      color: #d6e4f7;
+    }
+    .container {
+      width: 100%;
+      max-width: 860px;
+      padding: 0 20px 36px;
+      flex: 1;
+    }
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+    .app-card {
       background: #ffffff;
       border-radius: 20px;
-      padding: 36px 24px;
+      padding: 28px 22px;
       text-align: center;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-    }
-    .icon-box {
-      width: 88px;
-      height: 88px;
-      margin: 0 auto 20px;
-      border-radius: 20px;
-      background: #eef2ff;
+      border: 1px solid #d0d7de;
+      box-shadow: 0 10px 26px rgba(26, 58, 110, 0.08);
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      font-size: 40px;
     }
-    h1 {
-      margin: 0 0 12px;
-      font-size: 26px;
+    .app-icon {
+      width: 84px;
+      height: 84px;
+      border-radius: 18px;
+      margin-bottom: 16px;
+      display: block;
+      box-shadow: 0 4px 12px rgba(26, 58, 110, 0.14);
+    }
+    .app-card h2 {
+      margin: 0 0 10px;
+      font-size: 21px;
       font-weight: 700;
-      color: #111827;
+      color: #1a3a6e;
     }
-    p {
-      margin: 0 0 24px;
-      font-size: 15px;
-      line-height: 1.6;
+    .app-card p {
+      margin: 0 0 20px;
+      font-size: 14.5px;
+      line-height: 1.55;
       color: #4b5563;
+      flex: 1;
     }
     .play-btn {
       display: inline-block;
@@ -55,37 +86,63 @@
     }
     .play-btn:hover { transform: scale(1.03); }
     .play-btn img {
-      height: 54px;
+      height: 50px;
       width: auto;
     }
-    .links {
-      margin-top: 24px;
+    .card-links {
+      margin-top: 16px;
       font-size: 13px;
-      color: #6b7280;
+      color: #757575;
     }
-    .links a {
+    .card-links a {
       color: #1a3a6e;
+      font-weight: 600;
       text-decoration: none;
-      margin: 0 8px;
+      margin: 0 6px;
     }
-    .links a:hover { text-decoration: underline; }
+    .card-links a:hover { text-decoration: underline; }
+    footer {
+      padding: 18px 20px 28px;
+      text-align: center;
+      font-size: 13px;
+      color: #757575;
+    }
+    footer a {
+      color: #1a3a6e;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    footer a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
-  <div class="card">
-    <div class="icon-box">🗺️</div>
-    <h1>TN Land Map</h1>
-    <p>View Tamil Nadu survey boundaries on the map and access Patta, Chitta, FMB, A-Register, and land verification services with minimal effort.</p>
+  <header class="top-banner">
+    <h1>Suma Apps</h1>
+    <p>Simple and reliable Android utility apps</p>
+  </header>
 
-    <a class="play-btn" href="https://play.google.com/store/apps/details?id=com.sumaapps.landmaptn" target="_blank" rel="noopener noreferrer">
-      <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" />
-    </a>
+  <div class="container">
+    <main class="apps-grid">
+      <article class="app-card">
+        <img class="app-icon" src="./tn-land-map/icon.webp" alt="TN Land Map Icon" />
+        <h2>TN Land Map</h2>
+        <p>View Tamil Nadu survey boundaries on the map and access Patta, Chitta, FMB, A-Register, and land verification services with minimal effort.</p>
+        <a class="play-btn" href="https://play.google.com/store/apps/details?id=com.sumaapps.landmaptn" target="_blank" rel="noopener noreferrer">
+          <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" />
+        </a>
+        <div class="card-links">
+          <a href="./tn-land-map/">App Page</a>
+          &bull;
+          <a href="./tn-land-map/privacy-policy.html">Privacy Policy</a>
+        </div>
+      </article>
 
-    <div class="links">
-      <a href="./privacy_policy_tnlandmap.html">Privacy Policy</a>
-      &bull;
-      <a href="mailto:sumaapps0709@gmail.com">Contact</a>
-    </div>
+      <!-- Duplicate <article class="app-card">...</article> above to add more apps -->
+    </main>
   </div>
+
+  <footer>
+    Contact: <a href="mailto:sumaapps0709@gmail.com">sumaapps0709@gmail.com</a>
+  </footer>
 </body>
 </html>
